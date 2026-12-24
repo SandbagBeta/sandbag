@@ -94,8 +94,10 @@ loading overlay), `autoRotate` + `paused` (a `FrameDriver` keeps the demand
 loop going only while rotating), `enableZoom={false}` / `enablePan={false}` and
 `canvasClassName="!touch-pan-y"` so wheel and vertical touch drags scroll the
 page, `errorFallback={null}` and `onReady`. `landing/HeroVisual` lazy-loads it
-(`ssr: false`) over a static poster, `public/hero-boulder.png` (regenerate it
-from the live scene if the framing or fixture changes; keep it under 60 KB).
+(`ssr: false`) over a static poster, `public/hero-boulder.png`. Regenerate it
+with `pnpm generate:hero-poster` (runs `scripts/generate-hero-poster.mjs`, which
+screenshots the live hero scene via Playwright and recompresses it with sharp;
+keep the result under 60 KB) whenever the framing or fixture changes.
 `landing/heroMode.ts` keeps the poster for no WebGL and reduced motion, and
 pauses off-screen and in hidden tabs.
 
